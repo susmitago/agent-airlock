@@ -345,6 +345,8 @@ Per-command pages: [`docs/cli/`](docs/cli/).
 
 ## Contributing
 
+For usage questions, see [support](SUPPORT.md). For decisions about project direction, see [governance](GOVERNANCE.md) and the [maintainer list](MAINTAINERS.md).
+
 Read [`AGENTS.md`](AGENTS.md) first, then [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ```bash
