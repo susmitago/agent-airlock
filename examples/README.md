@@ -56,6 +56,10 @@ Agent-Airlock preserves `__signature__` and `__annotations__` so frameworks can 
 | [`error_hooks.py`](error_hooks.py) | Error recovery hooks (on_validation_error, on_blocked, on_rate_limit) |
 | [`hr_dismissal_escalation.py`](hr_dismissal_escalation.py) | Dismissal and discipline run only after a person approves that exact call, once (approval ledger; EU Quality Jobs Act proposal, not yet law) |
 | [`agt_policy_backend.py`](agt_policy_backend.py) | Airlock's argument contract as a policy backend inside Microsoft's Agent Governance Toolkit (`PolicyEvaluator.add_backend`). An example, not a shipped adapter; it needs the toolkit's pinned environment (`benchmarks/vs_agt/requirements-agt.txt`) |
+| [`capability_union_boundary.py`](capability_union_boundary.py) | Capability-union boundary: two individually approved leases denied at grant time |
+| [`escalation_threshold.py`](escalation_threshold.py) | Transfers under $500 proceed; over $500 ask a human |
+| [`handle_capability.py`](handle_capability.py) | A handle in the argument stream is a bearer capability, so check it like one |
+| [`model_tier_budget.py`](model_tier_budget.py) | Per-model-tier cost budget: a call is priced against its tier's cap before the tool runs |
 
 ### MCP Integration
 
@@ -88,6 +92,7 @@ Agent-Airlock preserves `__signature__` and `__annotations__` so frameworks can 
 | [`haystack_integration.py`](haystack_integration.py) | Haystack | `AirlockToolHooks`, `MockChatGenerator` (no API key), refused call |
 | [`dspy_integration.py`](dspy_integration.py) | DSPy | `AirlockDSPyTools`, `DummyLM` (no API key), refused call |
 | [`agno_integration.py`](agno_integration.py) | Agno | `AirlockAgnoHook`, `ScriptedModel` (no API key), refused call |
+| [`google_adk_integration.py`](google_adk_integration.py) | Google ADK | Deny-by-default policy on a real `Agent`'s tools (no API key, the model is never invoked) |
 | [`microsoft_agent_framework_integration.py`](microsoft_agent_framework_integration.py) | Microsoft Agent Framework | `AirlockFunctionMiddleware`, scripted client (no API key), refused call |
 | [`claude_agent_sdk_integration.py`](claude_agent_sdk_integration.py) | Claude Agent SDK | `wrap_tools`, `create_sdk_mcp_server` (no API key), PII masking, refused calls |
 | [`litellm_guardrail_integration.py`](litellm_guardrail_integration.py) | LiteLLM Proxy | `AirlockGuardrail`, `pre_mcp_call` (no API key), ghost-arg stripping, refused calls |
@@ -200,7 +205,7 @@ python examples/fastmcp_integration.py
 
 ## Need Help?
 
-- 📖 [Full Documentation](https://github.com/sattyamjain/agent-airlock#readme)
+- 📖 [Full Documentation](https://github.com/sattyamjjain/agent-airlock#readme)
 - 🔒 [Security Guide](../docs/SECURITY.md)
 - 🤝 [Compatibility Guide](../docs/COMPATIBILITY.md)
-- 🐛 [Report Issues](https://github.com/sattyamjain/agent-airlock/issues)
+- 🐛 [Report Issues](https://github.com/sattyamjjain/agent-airlock/issues)
